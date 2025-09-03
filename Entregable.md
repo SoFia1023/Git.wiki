@@ -7,7 +7,7 @@
 - Programar torneos y partidos con reglas automáticas de validación.  
 - Asignar árbitros a partidos, garantizando disponibilidad y especialidades correctas.  
 - Automatizar notificaciones y el ciclo de vida de las asignaciones (aceptar/rechazar).  
-- Generar tarifas, liquidaciones y reportes de pago de forma precisa y transparente.  
+- Generar tarifas y liquidaciones.
 
 ---
 
