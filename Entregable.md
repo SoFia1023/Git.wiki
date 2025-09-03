@@ -38,7 +38,7 @@
 
 ## 4. Torneos y partidos
 - Un torneo debe tener **fecha de inicio y fin válidas** (la fecha fin nunca puede ser anterior a la de inicio).  
-- Un **scheduler** cambia automáticamente el estado del torneo a **Finalizado** cuando termina.  
+- Un **scheduler** cambia automáticamente el estado del partido a **Finalizado** cuando termina.  
 - Dentro de cada torneo, se pueden **crear, editar o eliminar partidos**.  
 - Los partidos deben tener fecha dentro del intervalo del torneo.  
 
