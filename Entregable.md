@@ -46,7 +46,7 @@
 
 ## 5. Asignación de árbitros
 - El administrador asigna árbitros a partidos con las siguientes reglas:  
-  - En cada partido **Un árbitro por especialidad**. 
+  - **Un árbitro por especialidad** En cada partido.
   - Árbitros no disponibles en la fecha → **deshabilitados**.  
   - Árbitros cuya especialidad ya está cubierta → **deshabilitados**.  
   - Árbitros ya creada la asignación al mismo partido → **deshabilitados**.  
