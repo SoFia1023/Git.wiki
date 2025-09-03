@@ -32,8 +32,6 @@
 - El sistema usa **Spring Security** para proteger rutas:  
   - `/admin/**` → exclusivas para administradores.  
   - Los árbitros solo acceden a su perfil.
-- Un árbitro no puede registrarse; el administrador crea su usuario con datos iniciales.  
-
 ---
 
 ## 4. Torneos y partidos
