@@ -1,8 +1,7 @@
 # Modelo verbal definitivo – CABA Pro
 
 ## 1. ¿En qué consiste el proyecto?
-**CABA Pro** es un sistema web para la Asociación CABA de Baloncesto.  
-Su objetivo es reemplazar procesos manuales (Excel, WhatsApp, llamadas) por una plataforma centralizada que permita:
+**CABA Pro** es un sistema web para la Asociación CABA de Baloncesto.Es una plataforma centralizada que permite:
 
 - Gestionar árbitros (perfiles, especialidades, escalafones y disponibilidad).  
 - Programar torneos y partidos con reglas automáticas de validación.  
@@ -24,7 +23,7 @@ Su objetivo es reemplazar procesos manuales (Excel, WhatsApp, llamadas) por una 
 - Solo inicia sesión (no se registra por sí mismo).  
 - Modifica foto de perfil y disponibilidades.  
 - Recibe notificaciones por correo de nuevas asignaciones.  
-- Acepta o rechaza asignaciones.  
+- Acepta o rechaza asignaciones dentro de CABA PRO 
 - Consulta el estado de sus pagos (Pendiente / Pagado).  
 
 ---
@@ -32,7 +31,7 @@ Su objetivo es reemplazar procesos manuales (Excel, WhatsApp, llamadas) por una 
 ## 3. Seguridad y rutas
 - El sistema usa **Spring Security** para proteger rutas:  
   - `/admin/**` → exclusivas para administradores.  
-  - Los árbitros solo acceden a su perfil, asignaciones y disponibilidad.  
+  - Los árbitros solo acceden a su perfil.
 - Un árbitro no puede registrarse; el administrador crea su usuario con datos iniciales.  
 
 ---
@@ -47,12 +46,12 @@ Su objetivo es reemplazar procesos manuales (Excel, WhatsApp, llamadas) por una 
 
 ## 5. Asignación de árbitros
 - El administrador asigna árbitros a partidos con las siguientes reglas:  
-  - **Un árbitro por especialidad** en cada partido.  
+  - En cada partido **Un árbitro por especialidad**. 
   - Árbitros no disponibles en la fecha → **deshabilitados**.  
   - Árbitros cuya especialidad ya está cubierta → **deshabilitados**.  
-  - Árbitros ya asignados al mismo partido → **deshabilitados**.  
+  - Árbitros ya creada la asignación al mismo partido → **deshabilitados**.  
 - Solo quedan seleccionables los árbitros realmente disponibles.  
-- Tras la asignación, el árbitro recibe un **correo con opción de aceptar o rechazar**.  
+- Tras la asignación, el árbitro recibe un notificando la asignación.  
 
 ---
 
@@ -83,8 +82,7 @@ Su objetivo es reemplazar procesos manuales (Excel, WhatsApp, llamadas) por una 
 
 ---
 
-## 8. Beneficios del sistema
-- **Eficiencia** → menos tiempo en la programación de partidos y generación de pagos.  
+## 8. Beneficios del sistema  
 - **Reducción de errores** → reglas de validación aplicadas tanto en interfaz como en back-end.  
 - **Transparencia** → los árbitros ven el estado de sus asignaciones y pagos.  
 - **Comunicación centralizada** → notificaciones automáticas por correo en lugar de canales dispersos.  
