@@ -17,11 +17,11 @@
 - Define torneos (con fecha inicio/fin, estado automático).  
 - Gestiona partidos dentro de cada torneo.  
 - Asigna árbitros a partidos, con validaciones automáticas.  
-- Define tarifas y genera liquidaciones de pago.  
+- Define tarifas y genera liquidaciones.  
 
 ### Árbitro
 - Solo inicia sesión (no se registra por sí mismo).  
-- Modifica foto de perfil y disponibilidades.  
+- Modifica url de perfil y disponibilidades.  
 - Recibe notificaciones por correo de nuevas asignaciones.  
 - Acepta o rechaza asignaciones dentro de CABA PRO 
 - Consulta el estado de sus pagos (Pendiente / Pagado).  
@@ -62,9 +62,9 @@
 
 ---
 
-## 7. Tarifas, liquidaciones y pagos
+## 7. Tarifas, liquidaciones 
 1. Solo se generan liquidaciones para árbitros con **asignaciones aceptadas**.  
-2. No se permiten liquidaciones duplicadas (si ya se pagó o facturó, no se repite).  
+2. No se permiten liquidaciones duplicadas (si ya se facturó, no se repite).  
 3. Una vez marcado como pagado, el árbitro ve el estado actualizado en su perfil.  
 4. Tarifas y escalafones:  
    - Categorías de torneo:  
@@ -77,7 +77,7 @@
      - Semiprofesional → +20%  
      - Regional → +15%  
      - En formación → +10%  
-
+5. Se asume que el proceso de pago al árbitro se hace por fuera del sistema; CABA PRO no hace ese proceso. El administrador solo pulsa Pagar en CABA Pro para cambiar el estado a Pagado, y el árbitro puede verlo en su perfil.
 ---
 
 ## 8. Beneficios del sistema  
