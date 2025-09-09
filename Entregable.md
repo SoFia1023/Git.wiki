@@ -1,86 +1,60 @@
-# Modelo verbal definitivo – CABA Pro
+# Proyecto CABA Pro
 
-## 1. ¿En qué consiste el proyecto?
-**CABA Pro** es un sistema web para la Asociación CABA de Baloncesto.Es una plataforma centralizada que permite:
+## 1. Nombres claros y consistentes
 
-- Gestionar árbitros (perfiles, especialidades, escalafones y disponibilidad).  
-- Programar torneos y partidos con reglas automáticas de validación.  
-- Asignar árbitros a partidos, garantizando disponibilidad y especialidades correctas.  
-- Automatizar notificaciones y el ciclo de vida de las asignaciones (aceptar/rechazar).  
-- Generar tarifas y liquidaciones.
+* **Paquetes** → siempre en minúsculas.
+  Ejemplo:
+  com.proyecto.cabapro.service
 
----
+* **Clases y Enums** → usar PascalCase (cada palabra inicia en mayúscula).
+  Ejemplo:
+  PartidoService, Escalafon
 
-## 2. Actores principales
-### Administrador
-- Crea, edita y elimina perfiles de árbitros.  
-- Define torneos (con fecha inicio/fin, estado automático).  
-- Gestiona partidos dentro de cada torneo.  
-- Asigna árbitros a partidos, con validaciones automáticas.  
-- Define tarifas y genera liquidaciones.  
+* **Métodos** → usar camelCase (primera palabra minúscula y las siguientes en mayúscula).
+  Ejemplo:
+  calcularPagoFinal()
 
-### Árbitro
-- Solo inicia sesión (no se registra por sí mismo).  
-- Modifica url de perfil y disponibilidades.  
-- Recibe notificaciones por correo de nuevas asignaciones.  
-- Acepta o rechaza asignaciones dentro de CABA PRO 
-- Consulta el estado de sus pagos (Pendiente / Pagado).  
+* **Plantillas Thymeleaf** → usar kebab-case (minúsculas con guiones).
+  Ejemplo:
+  listar-arbitros.html
+
+Esto facilita la lectura y todos sabemos dónde encontrar cada cosa.
 
 ---
 
-## 3. Seguridad y rutas
-- El sistema usa **Spring Security** para proteger rutas:  
-  - `/admin/**` → exclusivas para administradores.  
-  - Los árbitros solo acceden a su perfil.
----
+## 2. Una clase pública por archivo
 
-## 4. Torneos y partidos
-- Un torneo debe tener **fecha de inicio y fin válidas** (la fecha fin nunca puede ser anterior a la de inicio).  
-- Un **scheduler** cambia automáticamente el estado del partido a **Finalizado** cuando termina.  
-- Dentro de cada torneo, se pueden **crear, editar o eliminar partidos**.  
-- Los partidos deben tener fecha dentro del intervalo del torneo.  
+* Cada archivo .java debe contener **una sola clase pública**.
+* El nombre del archivo debe coincidir exactamente con el de la clase.
+
+Ejemplo:
+Archivo: Usuario.java
+public class Usuario { }
 
 ---
 
-## 5. Asignación de árbitros
-- El administrador asigna árbitros a partidos con las siguientes reglas:  
-  - **Un árbitro por especialidad** En cada partido.
-  - Árbitros no disponibles en la fecha → **deshabilitados**.  
-  - Árbitros cuya especialidad ya está cubierta → **deshabilitados**.  
-  - Árbitros ya creada la asignación al mismo partido → **deshabilitados**.  
-- Solo quedan seleccionables los árbitros realmente disponibles.  
-- Tras la asignación, el árbitro recibe un notificando la asignación.  
+## 3. Formato del código
+
+* Llaves en la misma línea que la instrucción:
+
+if (activo) {
+procesarUsuario();
+} else {
+otroProceso();
+}
+
+* Espacios para legibilidad → alrededor de operadores y después de comas.
+  Ejemplo:
+  int total = precio + impuesto;
 
 ---
 
-## 6. Gestión de árbitros
-- Al crear un árbitro:  
-  - Se valida que el correo sea único.  
-  - Todos los campos son obligatorios.  
-- Al eliminar un árbitro:  
-  - Se eliminan también sus asignaciones y relaciones (fechas disponibles, etc.).  
+## 4. Comentarios
+
+* Escribir algunos comentarios **útiles** que den a entender qué realiza.
+
+Ejemplo:
+// Calcula el pago final con impuestos
+calcularPagoFinal();
 
 ---
-
-## 7. Tarifas, liquidaciones 
-1. Solo se generan liquidaciones para árbitros con **asignaciones aceptadas**.  
-2. No se permiten liquidaciones duplicadas (si ya se facturó, no se repite).  
-3. Una vez marcado como pagado, el árbitro ve el estado actualizado en su perfil.  
-4. Tarifas y escalafones:  
-   - Categorías de torneo:  
-     - **Universitario** → 4.500.000  
-     - **Amateur** → 3.000.000  
-     - **Profesional** → 6.000.000  
-   - Escalafones (porcentaje sobre la categoría):  
-     - Internacional FIBA → +30%  
-     - Profesional Nacional → +25%  
-     - Semiprofesional → +20%  
-     - Regional → +15%  
-     - En formación → +10%  
-5. Se asume que el proceso de pago al árbitro se hace por fuera del sistema; CABA PRO no hace ese proceso. El administrador solo pulsa Pagar en CABA Pro para cambiar el estado a Pagado, y el árbitro puede verlo en su perfil.
----
-
-## 8. Beneficios del sistema  
-- **Reducción de errores** → reglas de validación aplicadas tanto en interfaz como en back-end.  
-- **Transparencia** → los árbitros ven el estado de sus asignaciones y pagos.  
-- **Comunicación centralizada** → notificaciones automáticas por correo en lugar de canales dispersos.  
